@@ -1,8 +1,7 @@
 name: Build APK
 on:
-  workflow_dispatch:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -13,11 +12,9 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
-      - name: Setup Gradle Wrapper & Build
-        run: |
-          gradle wrapper --gradle-version 8.5
-          chmod +x gradlew
-          ./gradlew assembleDebug
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build Debug APK
+        run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: ikhlas-erp-apk
