@@ -1,0 +1,2 @@
+rootProject.name = 'IkhlasERP'
+include ':app'
