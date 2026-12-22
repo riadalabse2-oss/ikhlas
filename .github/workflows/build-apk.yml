@@ -27,9 +27,9 @@ jobs:
       - name: Build Debug APK
         run: chmod +x ./gradlew && ./gradlew assembleDebug --no-daemon --stacktrace
       - name: Verify APK output
-        run: find . -path '*/outputs/apk/*/*.apk' -ls
+        run: find . -name '*.apk' -exec ls -lh {} +
       - uses: actions/upload-artifact@v4
         with:
           name: ikhlas-erp-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: '**/*.apk'
           if-no-files-found: error
